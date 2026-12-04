@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Precision (Thailand) Co., Ltd.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1a1a2e;
+      line-height: 1.6;
+      background: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(10, 10, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: #60a5fa;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #60a5fa;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      min-height: 680px;
+      background: linear-gradient(135deg, #0a0a14 0%, #12122a 50%, #0d1b2a 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 70% 40%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 40%);
+    }
+
+    .hero-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      color: #60a5fa;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: rgba(255,255,255,0.75);
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* Sections */
+    .section {
+      padding: 100px 0;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-subtitle {
+      color: #64748b;
+      font-size: 17px;
+      max-width: 560px;
+    }
+
+    /* Who we are */
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .who-text p {
+      color: #475569;
+      margin-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+
+    .card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #1e293b;
+    }
+
+    .card p {
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    .accent-line {
+      width: 40px;
+      height: 3px;
+      background: #2563eb;
+      margin-bottom: 16px;
+      border-radius: 2px;
+    }
+
+    /* Businesses */
+    .businesses {
+      background: #f8fafc;
+    }
+
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 50px;
+    }
+
+    .biz-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 28px;
+      border: 1px solid #e2e8f0;
+      transition: all 0.25s;
+    }
+
+    .biz-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+      border-color: #bfdbfe;
+    }
+
+    .biz-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .biz-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .biz-card p {
+      color: #64748b;
+      font-size: 14.5px;
+    }
+
+    /* Stats */
+    .stats {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      padding: 80px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+    }
+
+    /* Products */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 50px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.25s;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+
+    .product-img {
+      height: 180px;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 14px;
+    }
+
+    .product-body {
+      padding: 28px;
+    }
+
+    .product-body h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .product-body p {
+      color: #64748b;
+      font-size: 14.5px;
+    }
+
+    /* Contact */
+    .contact {
+      background: #f8fafc;
+    }
+
+    .contact-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px;
+      border: 1px solid #e2e8f0;
+      max-width: 720px;
+      margin: 50px auto 0;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: #eff6ff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .contact-item span {
+      color: #64748b;
+      font-size: 14.5px;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: rgba(255,255,255,0.7);
+      padding: 48px 0 32px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .who-grid,
+      .biz-grid,
+      .stats-grid,
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="nav">
+      <div class="logo">AETHER <span>PRECISION</span></div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#business">Business</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-logo">AP</div>
+      <h1>History of <span>"innovation"</span><br>for creation of new values</h1>
+      <p>Japan and Thailand — Our total manufacturing capacity is world-class as a diffusion bonding specialist company.</p>
+      <a href="#about" class="btn">Know more about us →</a>
+    </div>
+  </section>
+
+  <!-- Who we are -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="who-grid">
+        <div class="who-text">
+          <div class="accent-line"></div>
+          <h2 class="section-title">Who are We</h2>
+          <p>
+            Aether Precision (Thailand) Co., Ltd. was established to bring advanced Japanese manufacturing excellence to Southeast Asia. 
+            We specialize in high-precision sintered wire mesh filters and precision forged components.
+          </p>
+          <p>
+            As a technology-driven company, we combine Japanese quality standards with Thailand’s strategic manufacturing strengths 
+            to deliver reliable solutions for automotive, petrochemical, pharmaceutical, and food industries.
+          </p>
+          <a href="#contact" class="btn" style="margin-top: 8px;">Contact Us →</a>
+        </div>
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3>Principles of Management</h3>
+          <p>
+            Realization of the Highest Level of “3S” and Lasting Improvement.
+          </p>
+          <p style="margin-top: 16px;">
+            We aim to be a company that creates new value and contributes to society through continuous improvement 
+            at the highest level in Customer Satisfaction (CS), Investor Satisfaction (IS), and Employee Satisfaction (ES).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Businesses -->
+  <section class="section businesses" id="business">
+    <div class="container">
+      <div class="accent-line"></div>
+      <h2 class="section-title">Our Businesses</h2>
+      <p class="section-subtitle">Three core businesses built on proprietary technology and decades of expertise.</p>
+      
+      <div class="biz-grid">
+        <div class="biz-card">
+          <div class="biz-icon">⚙️</div>
+          <h3>Precision Dies</h3>
+          <p>Development, manufacturing and sales of high-precision cold forging dies used primarily in automotive parts production.</p>
+        </div>
+        <div class="biz-card">
+          <div class="biz-icon">🔩</div>
+          <h3>Precision Parts</h3>
+          <p>Mass production of precision forged parts and assembly of high-accuracy components using proprietary technology.</p>
+        </div>
+        <div class="biz-card">
+          <div class="biz-icon">🔬</div>
+          <h3>Filter Business</h3>
+          <p>Development and manufacturing of sintered wire mesh filters for food, pharmaceutical, chemical, HVAC and advanced industrial applications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <div class="stat-number">2008</div>
+          <div class="stat-label">Year Established</div>
+        </div>
+        <div>
+          <div class="stat-number">19,000 m²</div>
+          <div class="stat-label">Factory Area</div>
+        </div>
+        <div>
+          <div class="stat-number">ISO</div>
+          <div class="stat-label">IATF 16949 / 9001 / 14001</div>
+        </div>
+        <div>
+          <div class="stat-number">World Class</div>
+          <div class="stat-label">Diffusion Bonding Capacity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="accent-line"></div>
+      <h2 class="section-title">Filter Products</h2>
+      <p class="section-subtitle">High-performance sintered wire mesh filters engineered for demanding environments.</p>
+      
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img">5-Layer Sintered Mesh</div>
+          <div class="product-body">
+            <h3>Standard Sintered Wire Mesh</h3>
+            <p>5-layer composition with excellent mechanical strength. Suitable for a wide range of general-purpose filtration applications.</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">Special Structure Filter</div>
+          <div class="product-body">
+            <h3>Anti-Bridging / Flow Filter</h3>
+            <p>Specially constructed for powder conveying, anti-bridging, flow control, rectification and cooling applications.</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">High Permeability Filter</div>
+          <div class="product-body">
+            <h3>Food & Pharma Grade</h3>
+            <p>High permeability and easy-to-clean design. Ideal for filtration in food, pharmaceutical and chemical industries.</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">Sintered Metal Fiber</div>
+          <div class="product-body">
+            <h3>Metal Fiber Non-Woven</h3>
+            <p>Sintered non-woven fabric composed of micron-sized metal fibers for ultra-fine filtration performance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div style="text-align: center;">
+        <div class="accent-line" style="margin: 0 auto 16px;"></div>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle" style="margin: 0 auto;">We are ready to support your filtration and precision manufacturing needs.</p>
+      </div>
+      
+      <div class="contact-box">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Address</strong>
+            <span>Amata City Chonburi Industrial Estate, Phase 8<br>
+            700/882 Moo 5, Nongkakha, Panthong, Chonburi 20160, Thailand</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Telephone</strong>
+            <span>+66 (0) 38-185-245</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📠</div>
+          <div>
+            <strong>Fax</strong>
+            <span>+66 (0) 38-185-244</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <span>info@aetherprecision.co.th</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">Aether Precision (Thailand) Co., Ltd.</div>
+        <div class="footer-copy">© 2026 Aether Precision (Thailand) Co., Ltd. All rights reserved. — Demo / Mockup site</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
